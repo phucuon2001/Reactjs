@@ -11,6 +11,16 @@ function Student() {
     .catch(err => console.error(err));
   }, []);
 
+  const handDelete = async (id) => {
+    try{
+      console.log(id);
+      axios.delete('http://localhost:3036/delete/' + id);
+      window.location.reload();
+    }catch(err){
+      console.error(err);
+    }
+  }
+
   return (
     <div className='d-flex vh-100 bg-primary justify-content-center align-items-center'>
       <div className='w-50 bg-white rounded p-3'>
@@ -20,6 +30,7 @@ function Student() {
             <tr>
               <th>Mã</th>
               <th>Tên</th>
+              <th>Thao tác</th>
             </tr>
           </thead>
           <tbody>
@@ -29,8 +40,8 @@ function Student() {
                   <td>{data.Ma}</td>
                   <td>{data.Ten}</td>
                   <td>
-                    <button className='btn btn-primary me-2'>Update</button>
-                    <button className='btn btn-danger'>Delete</button>
+                    <Link to={`update/${data.ID}`} className='btn btn-primary me-2'>Update</Link>
+                    <button className='btn btn-danger' onClick={e => handDelete(data.ID)}>Delete</button>
                   </td>
                 </tr>
               ))

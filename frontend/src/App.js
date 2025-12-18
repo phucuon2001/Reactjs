@@ -2,6 +2,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Student from './Studetn';
 import CreateStudent from './CreateStudent';
+import UpdateStudent from './UpdateStudent';
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
      <Routes>
       <Route path="/" element={<Student/>} ></Route>
       <Route path="/create" element={<CreateStudent/>} ></Route>
+      <Route path="/update/:id" element={<UpdateStudent/>} ></Route>
      </Routes>
      </BrowserRouter>
     </div>
